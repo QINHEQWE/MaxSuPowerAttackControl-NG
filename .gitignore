@@ -1,0 +1,12 @@
+build/
+build*.log
+backup/
+.vs/
+out/
+x64/
+*.user
+*.pdb
+*.ilk
+*.obj
+*.res
+.brooks-lint-history.json
