@@ -146,7 +146,7 @@ build\gate_state_tests.exe
 感谢以下原作者与前置 Mod 作者（以下均为可点击链接）：
 
 - [MaxSu（Maxsu）](https://www.nexusmods.com/skyrimspecialedition/mods/49648) — 原 Mod [Better Power Attack Direction Control - SSE](https://www.nexusmods.com/skyrimspecialedition/mods/49648) 及其[源代码](https://github.com/max-su-2019/MaxSuPowerAttackControl-SSE)。
-- [Bottle](https://www.nexusmods.com/skyrimspecialedition/mods/175093) 与 jarari — [Simple Power Attack SKSE](https://www.nexusmods.com/skyrimspecialedition/mods/175093) 的作者与贡献者（[源代码](https://github.com/InTheBottle/Simple-Power-Attack)）；本插件仅在运行时与其交互，不随包分发其文件。
+- [Bottle](https://www.nexusmods.com/skyrimspecialedition/mods/175093) 与 [jarari](https://www.nexusmods.com/profile/jarari) — [Simple Power Attack SKSE](https://www.nexusmods.com/skyrimspecialedition/mods/175093) 的作者与贡献者（[源代码](https://github.com/InTheBottle/Simple-Power-Attack)）；本插件仅在运行时与其交互，不随包分发其文件。
 - [meh321](https://www.nexusmods.com/skyrimspecialedition/mods/32444) — [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)。
 - SKSE 团队 — [Skyrim Script Extender (SKSE64)](https://skse.silverlock.org/)。
 - [Ryan-rsm-McKenzie](https://github.com/Ryan-rsm-McKenzie/CommonLibSSE) 与 [alandtse 及 CommonLibSSE-NG 贡献者](https://github.com/alandtse/CommonLibSSE-NG) — CommonLibSSE / CommonLibSSE-NG。

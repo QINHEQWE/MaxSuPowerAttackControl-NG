@@ -89,7 +89,7 @@ Documents\My Games\Skyrim Special Edition\SKSE\MaxSuPowerAttackControl.log
 Thank you to the authors whose work made this release possible:
 [list]
 [*][b]MaxSu / Maxsu[/b] — original [url=https://www.nexusmods.com/skyrimspecialedition/mods/49648]Better Power Attack Direction Control - SSE[/url] and its [url=https://github.com/max-su-2019/MaxSuPowerAttackControl-SSE]source code[/url].
-[*][b]Bottle[/b] and [b]jarari[/b] — [url=https://www.nexusmods.com/skyrimspecialedition/mods/175093]Simple Power Attack SKSE[/url] ([url=https://github.com/InTheBottle/Simple-Power-Attack]source code[/url]); this release interacts with it at runtime and does not redistribute its files.
+[*][b]Bottle[/b] and [b]jarari[/b] ([url=https://www.nexusmods.com/profile/jarari]Nexus profile[/url]) — [url=https://www.nexusmods.com/skyrimspecialedition/mods/175093]Simple Power Attack SKSE[/url] ([url=https://github.com/InTheBottle/Simple-Power-Attack]source code[/url]); this release interacts with it at runtime and does not redistribute its files.
 [*][b]meh321[/b] — [url=https://www.nexusmods.com/skyrimspecialedition/mods/32444]Address Library for SKSE Plugins[/url].
 [*][b]The SKSE team[/b] — [url=https://skse.silverlock.org/]Skyrim Script Extender[/url].
 [*][b]Ryan-rsm-McKenzie[/b], [b]alandtse[/b] and the [url=https://github.com/alandtse/CommonLibSSE-NG]CommonLibSSE-NG contributors[/url] — CommonLibSSE / CommonLibSSE-NG.
