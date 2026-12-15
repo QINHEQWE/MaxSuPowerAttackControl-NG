@@ -34,21 +34,38 @@
 - 单手武器分类只使用一处实现；诊断日志默认输出 `info` 级别，详细门控/动画事件为 `debug` 级别。
 - 日志每秒刷盘（0.3.3.0 起），不用等正常退出游戏就能看 `info` 日志。
 
-## 发布包文件（按 Data 目录结构）
+## 发布包文件
+
+本发布包**不包含** `Maxsu_PowerAttackControl.esp` 与 `MaxsuPowerAttackControl.ini`。这两个原版数据文件请从原 Mod [Better Power Attack Direction Control - SSE](https://www.nexusmods.com/skyrimspecialedition/mods/49648) 安装；本包只提供重新编译的 DLL、说明文档与许可文件：
 
 ```
-Maxsu_PowerAttackControl.esp                 （原版 ESP，未改动）
 SKSE/Plugins/MaxsuPowerAttackControl.dll     （CommonLibSSE-NG 重新编译，0.3.3.0）
-SKSE/Plugins/MaxsuPowerAttackControl.ini     （原版 INI，未改动）
+README.md
+LICENSE                                       （GNU GPL v3.0 全文）
+THIRD_PARTY_NOTICES.md
+LICENSES/MIT.txt                              （原 MaxSu 源码的 MIT 许可）
+LICENSES/CommonLibSSE-NG/
+    COPYING.txt
+    EXCEPTIONS.md
+    LICENSE-MIT.txt
+    LICENSE-hde64.txt
+    README.md
+SHA256SUMS.txt
 ```
 
-> 不要修改 ESP 文件名，否则插件找不到其中的 `0xD61` 全局变量。
+> 原 Mod 的 `Maxsu_PowerAttackControl.esp` 与 `SKSE/Plugins/MaxsuPowerAttackControl.ini` 必须保留；**不要修改 ESP 文件名**，否则插件找不到其中的 `0xD61` 全局变量。原版 `SKSEPowerAttack.dll` 兼容行为与配置仍按原 Mod 说明使用。
 
 ## 安装
 
-1. 安装与所用游戏版本匹配的 SKSE64 与 Address Library for SKSE Plugins（见上表）。
-2. 在 MO2 中将发布包内容作为普通 Mod 安装并启用；将本模组放在会修改同类重击行为的 Mod 之后加载。
-3. 启动游戏前确认 `SimplePowerAttack.dll` 与 `MaxsuPowerAttackControl.dll` 均在加载列表中。
+1. 安装与所用游戏版本匹配的 [SKSE64](https://skse.silverlock.org/) 与 [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)（见上表）。
+2. 先在 MO2 中安装原 Mod [Better Power Attack Direction Control - SSE](https://www.nexusmods.com/skyrimspecialedition/mods/49648)，并在加载顺序中保持启用。
+3. 将本发布包作为单独的 Mod 安装并放在原 Mod 之后，让它只覆盖 `SKSE/Plugins/MaxsuPowerAttackControl.dll`；也可以直接把本包的 `SKSE/Plugins/MaxsuPowerAttackControl.dll` 覆盖到原 Mod 的同一路径。
+4. 可选安装 [Simple Power Attack SKSE](https://www.nexusmods.com/skyrimspecialedition/mods/175093)（及其前置 [SKSE Menu Framework](https://www.nexusmods.com/skyrimspecialedition/mods/120352)）以使用一键重击；启动游戏前确认 `SimplePowerAttack.dll` 与 `MaxsuPowerAttackControl.dll` 均在加载列表中。
+5. 本模组应放在会修改同类重击行为的 Mod 之后加载。
+
+## 配置（与原版一致）
+
+配置文件来自原 Mod 的 `SKSE/Plugins/MaxsuPowerAttackControl.ini`（本发布包不包含该文件）：
 
 ## 配置（与原版一致）
 
@@ -124,8 +141,27 @@ cl /nologo /EHsc /std:c++latest /utf-8 /O2 /DNDEBUG /I include tests\GateStateTe
 build\gate_state_tests.exe
 ```
 
-## 致谢与许可
+## 致谢
 
-- 原 Mod：MaxSu Power Attack Direction Control（MaxSu）
-- 基础库：CommonLibSSE-NG（Ryan-rsm-McKenzie 等）
-- 本重编译与维护代码按仓库内 `LICENSE` 发布。
+感谢以下原作者与前置 Mod 作者（以下均为可点击链接）：
+
+- [MaxSu（Maxsu）](https://www.nexusmods.com/skyrimspecialedition/mods/49648) — 原 Mod [Better Power Attack Direction Control - SSE](https://www.nexusmods.com/skyrimspecialedition/mods/49648) 及其[源代码](https://github.com/max-su-2019/MaxSuPowerAttackControl-SSE)。
+- [Bottle](https://www.nexusmods.com/skyrimspecialedition/mods/175093) 与 jarari — [Simple Power Attack SKSE](https://www.nexusmods.com/skyrimspecialedition/mods/175093) 的作者与贡献者（[源代码](https://github.com/InTheBottle/Simple-Power-Attack)）；本插件仅在运行时与其交互，不随包分发其文件。
+- [meh321](https://www.nexusmods.com/skyrimspecialedition/mods/32444) — [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)。
+- SKSE 团队 — [Skyrim Script Extender (SKSE64)](https://skse.silverlock.org/)。
+- [Ryan-rsm-McKenzie](https://github.com/Ryan-rsm-McKenzie/CommonLibSSE) 与 [alandtse 及 CommonLibSSE-NG 贡献者](https://github.com/alandtse/CommonLibSSE-NG) — CommonLibSSE / CommonLibSSE-NG。
+- [Nukem9](https://github.com/Nukem9/skyrimse-backported-esl-support) — Backported Extended ESL Support（仅用于 1.5.97 测试环境说明）。
+- Bethesda Game Studios — The Elder Scrolls V: Skyrim Special Edition。
+
+## 许可
+
+- 本项目的重编译与维护代码：**GNU GPL v3.0 或更高版本（GPL-3.0-or-later）**，完整条款见 [`LICENSE`](LICENSE)。
+- 原 MaxSu Power Attack Direction Control 源码：**MIT License**，Copyright (c) 2019 Ryan-rsm-McKenzie；原始条款见 [`LICENSES/MIT.txt`](LICENSES/MIT.txt)。
+- CommonLibSSE-NG：**GPL-3.0-or-later，附 Modding Exception 与 GPL-3.0 Linking Exception**；见 [`LICENSES/CommonLibSSE-NG/`](LICENSES/CommonLibSSE-NG/)。
+- 本发布包不包含 ESP、INI 或任何原 Mod 的数据文件；Simple Power Attack 未随包分发，仅通过运行时兼容层交互。
+
+第三方组件与链接的完整说明见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。源代码仓库：<https://github.com/QINHEQWE/MaxSuPowerAttackControl-NG>。
+
+## AI 披露
+
+0.3.2.0 起的新增代码、测试与文档在生成式 AI（DeepSeek / DeepSeek Harness）辅助下完成；原始 MaxSu 代码与各前置 Mod 由人工编写。本版本已由维护者实际验证 1.5.97、1.6.1170、1.7.104 三个运行时版本。

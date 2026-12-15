@@ -21,7 +21,7 @@ BEGIN
             VALUE "FileDescription", "MaxSu Power Attack Direction Control NG"
 			VALUE "FileVersion", MYFP_VERSION_VERSTRING
             VALUE "InternalName", "MaxsuPowerAttackControl"
-            VALUE "LegalCopyright", "MIT License"
+            VALUE "LegalCopyright", "GPL-3.0-or-later; original portions MIT"
             VALUE "ProductName", "MaxSuPowerAttackControl"
 			VALUE "ProductVersion", MYFP_VERSION_VERSTRING
         END
