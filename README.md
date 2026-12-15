@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | 1.7.104.0 | 2.3.1 (`skse64_1_7_104.dll`) | `versionlib-1-7-104-0.bin`（format 5） | 实机验证：主菜单正常；`loaded correctly (00030030)`；钩子安装；SPA 门控安装成功 |
 | 1.6.1170.0 | 2.2.8 (`skse64_1_6_1170.dll`) | `versionlib-1-6-1170-0.bin`（format 2） | 实机验证：同上 |
-| 1.5.97.0 | 2.0.20 (`skse64_1_5_97.dll`) | `version-1-5-97-0.bin`（format 1） | 静态核对通过（地址存在）；本机没有 1.5.97 的 exe，**未实机** |
+| 1.5.97.0 | 2.0.20 (`skse64_1_5_97.dll`) | `version-1-5-97-0.bin`（format 1） | 实机验证（best-of-both-worlds 降级，master 为 1.71 版，另装 BEES 1.3）：主菜单正常；`loaded correctly (00030030)`；钩子安装；SPA 门控安装成功 |
 
 为什么一份 DLL 能覆盖三个运行时：
 
@@ -18,6 +18,7 @@
 - 1.7.99 起 `PlayerInputHandler` 的 vtable 多了两个虚函数槽位，代码里用的是 `REL::VersionShift(0x4, RE::PlayerInputHandler::kAE1799AddedVFuncCount, SKSE::RUNTIME_SSE_1_7_99)`，由 CommonLibSSE-NG 按运行时切换槽位（1.5.97 / 1.6.x 为 `0x4`，1.7.99+ 为 `0x6`）。
 - 本次构建 `ENABLE_SKYRIM_SE=ON`、`ENABLE_SKYRIM_AE=ON`、`ENABLE_SKYRIM_VR=OFF`；测试时用到的地址（40551、41557 与两张 vtable 的 VariantID）在 1.5.97、1.6.1170、1.7.104 的地址库里都存在。
 - 1.5.97 与 1.6.1170/1.7.104 的 SKSE 本身不同（2.0.20 / 2.2.8 / 2.3.1），必须安装与游戏版本匹配的 SKSE64；DLL 不用换。
+- 1.5.97 若为 best-of-both-worlds 降级（1.5.97 exe + 1.71 版 master），需另装 BEES 1.3，否则游戏会在启动阶段崩溃（与本插件无关）；详见下文实测方法第 2 条。
 
 ## 功能
 
@@ -71,14 +72,15 @@ SKSE/Plugins/MaxsuPowerAttackControl.ini     （原版 INI，未改动）
 
 ## 多版本实测方法（本次兼容性验证）
 
-1. SKSE：1.6.1170 用 SKSE64 2.2.8；1.7.104 需要 SKSE64 2.3.1。当时 Nexus 的 2.3.1 下载被 Cloudflare 拦截、GitHub 只有源码，所以 2.3.1 用官方源码 tag `v2.3.1`（配合 common 库）以 MSVC 2022 自行构建了 `skse64_1_7_104.dll`、`skse64_loader.exe`、`skse64_steam_loader.dll`；1.6.1170 用原有 2.2.8。
-2. 备份游戏文件：`SkyrimSE.exe`、`SkyrimSELauncher.exe`、`Data\Skyrim - Shaders.bsa` 及四个 SKSE 根目录文件；测试前核对当前文件与备份的 SHA-256 一致。
-3. 最小环境（不复用大整合的 load order）：`Data\` 只放 `Maxsu_PowerAttackControl.esp`、`SKSE\Plugins\` 放本 DLL、INI、`SimplePowerAttack.dll`（1.0.0.0）与该运行时的 Address Library 文件；`Plugins.txt` 只启用 `Skyrim.esm`、`Update.esm`、`Maxsu_PowerAttackControl.esp`；`Data\Scripts` 沿用原有 SKSE 脚本。
-4. 直接以游戏目录为工作目录运行对应版本的 `skse64_loader.exe`，等主菜单出现（截图确认）。
-5. 看两份日志：SKSE 日志应显示 `SKSE64 runtime: initialize (version = 2.3.1 / 2.2.8 …)`、`plugin MaxsuPowerAttackControl.dll (… 00030030) loaded correctly`；本插件日志应有 `Data Load CallBack Trigger!`、`Hook Power Attack Control!`、`[spa-gate] … installed`。
-6. 关闭游戏并逐项还原（游戏 exe、SKSE 文件、`Plugins.txt`、日志、`Data\SKSE` 等）；本机现在是还原后的原始 1.6.1170 环境。
+1. SKSE：1.6.1170 用 SKSE64 2.2.8；1.7.104 用 SKSE64 2.3.1（当时 Nexus 下载被 Cloudflare 拦截、GitHub 只有源码，所以用官方源码 tag `v2.3.1` 配合 common 库以 MSVC 2022 自行构建了 `skse64_1_7_104.dll`、`skse64_loader.exe`、`skse64_steam_loader.dll`）；1.5.97 用官方 SKSE64 2.0.20。
+2. 1.5.97 的 best-of-both-worlds 降级（保留 1.7.99/1.7.104 的新 master，其 HEDR 为 1.71）还必须装 BEES（Backported Extended ESL Support）1.3。没有 BEES 时游戏会在 `kInputLoaded` 之后、`kDataLoaded` 之前崩溃（InitTESThread 中 `SkyrimSE.exe+05E1F22` 读 `[rax+0x158]`，`rax=0`；关闭全部 CC、`Skyrim.ccc` 或仅留本体 ESP 均无效，与本插件无关）；装 BEES 后正常进主菜单。当时 Nexus 不可达，用 `Nukem9/skyrimse-backported-esl-support` 源码（1.3）配合 CommonLibSSE-NG 6.6.3 在本机编出了 `BackportedESLSupport.dll`（895,488 字节，SHA-256 `DD0BCFB7A86032648221F101928158222CE4D4D794D761CEAC5BD9F5CB0CA5ED`），SKSE 日志显示 `BackportedESLSupport 01030000 loaded correctly`，其 `BackportedESLSupport.log` 列出了被模拟为旧 header 的 master。
+3. 备份游戏文件：`SkyrimSE.exe`、`SkyrimSELauncher.exe`、`Data\Skyrim - Shaders.bsa` 及四个 SKSE 根目录文件；测试前核对当前文件与备份的 SHA-256 一致。
+4. 最小环境（不复用大整合的 load order）：`Data\` 只放 `Maxsu_PowerAttackControl.esp` 和 `SKSE\Plugins\` 下的本 DLL、INI、`SimplePowerAttack.dll`（1.0.0.0）与该运行时的 Address Library 文件；`Plugins.txt` 只启用 `Skyrim.esm`、`Update.esm`、`Maxsu_PowerAttackControl.esp`；`Data\Scripts` 沿用原有 SKSE 脚本；1.5.97 测试时另放了 BEES 1.3 与 CrashLogger 1.29.3。
+5. 直接以游戏目录为工作目录运行对应版本的 `skse64_loader.exe`，等主菜单出现（截图确认）。
+6. 看两份日志：SKSE 日志应显示 `SKSE64 runtime: initialize (version = 2.3.1 / 2.2.8 / 2.0.20 …)`、`plugin MaxsuPowerAttackControl.dll (… 00030030) loaded correctly`；本插件日志应有 `Data Load CallBack Trigger!`、`Hook Power Attack Control!`、`[spa-gate] … installed`。1.5.97 的现场日志另存在 `.runtime-test\logs-1.5.97-test\`。
+7. 关闭游戏并逐项还原（游戏 exe、SKSE 文件、`Plugins.txt`、日志、`Data\SKSE` 等）；本次三版测试后都已还原到各自测试前的状态。
 
-1.5.97 只做了第 1 步和地址库静态核对：本机没有 1.5.97 的 `SkyrimSE.exe`，无法启动验证。要做到实机验证，需要一份 1.5.97 的 exe（如 Steam depot 旧版本）+ SKSE64 2.0.20 + `version-1-5-97-0.bin` 再走上面的流程。
+1.5.97 实测结果（2026-12-15）：SKSE64 2.0.20 + BEES 1.3 + `version-1-5-97-0.bin` + 本 DLL 0.3.3.0 + SimplePowerAttack 1.0.0.0 → 主菜单；`skse64.log` 有 message 0/1/6/8 与 `MaxsuPowerAttackControl.dll (00000001 MaxSuPowerAttackControl 00030030) loaded correctly`；插件日志：v0.3.3.0 → loaded → Register Event Call Back → `[spa-gate] kInputLoaded` → `Data Load CallBack Trigger!` → `Hook Power Attack Control!` → `Detected SimplePowerAttack.dll … installing SPA Process gate` → `[spa-gate] installed: SPA version=1.0.0.0, base=0x7FFAB98B0000, real Process=0x7FF764496120` → `[spa-gate] build active`。`0x7FF764496120 - 0x7FF763DB0000 = 0x6E6120`，与 1.5.97 地址库 ID 40551 的地址一致。
 
 ## 构建
 
@@ -94,7 +96,7 @@ SKSE/Plugins/MaxsuPowerAttackControl.ini     （原版 INI，未改动）
 build.bat
 ```
 
-或直接使用 CMake（关闭 VR、打开 SE 与 AE 目标；同一构建产物同时给 1.6.1170 和 1.7.104 使用）：
+或直接使用 CMake（关闭 VR、打开 SE 与 AE 目标；同一构建产物同时给 1.5.97、1.6.1170 和 1.7.104 使用）：
 
 ```bat
 cmake -B build -S . -G Ninja -DCMAKE_BUILD_TYPE=Release ^
