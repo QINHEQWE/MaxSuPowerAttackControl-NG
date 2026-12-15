@@ -1,5 +1,6 @@
 #include "version.h"
 #include "LoadGame.h"
+#include <chrono>
 
 namespace
 {
@@ -27,13 +28,16 @@ namespace
 	#endif
 
 		spdlog::set_default_logger(std::move(log));
+		// Info-level lines are buffered by spdlog; make them visible while the game is
+		// still running (and after a crash) instead of only on a clean shutdown.
+		spdlog::flush_every(std::chrono::seconds(1));
 		spdlog::set_pattern("%g(%#): [%^%l%$] %v"s);
 		return true;
 	}
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 0, 3, 2, 0 },
+	.Version = REL::Version{ 0, 3, 3, 0 },
 	.Name = "MaxSuPowerAttackControl"sv,
 	.Author = "MaxSu"sv,
 	.SupportEmail = ""sv,
