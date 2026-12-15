@@ -44,45 +44,47 @@ Add these to the Nexus **Requirements** section where the site allows links:
 [center][size=5][b]MaxSu Power Attack Direction Control — NG[/b][/size]
 [size=4]Skyrim SE / AE · 1.5.97 · 1.6.1170 · 1.7.104[/size][/center]
 
-[b]前置[/b]
+[b]Original Mod[/b]
 
-先安装原 Mod：
+Install this first:
 
 [url=https://www.nexusmods.com/skyrimspecialedition/mods/49648]Better Power Attack Direction Control - SSE[/url]
 
-保留它的 ESP 和 INI。本包只替换 DLL。
+Keep its ESP and INI.
+This package replaces only the DLL.
 
-需要 SKSE64 与 [url=https://www.nexusmods.com/skyrimspecialedition/mods/32444]Address Library[/url]。
+Requires SKSE64 and [url=https://www.nexusmods.com/skyrimspecialedition/mods/32444]Address Library[/url].
 
-可选：[url=https://www.nexusmods.com/skyrimspecialedition/mods/175093]Simple Power Attack SKSE[/url]（其前置为 [url=https://www.nexusmods.com/skyrimspecialedition/mods/120352]SKSE Menu Framework[/url]）。
+Optional: [url=https://www.nexusmods.com/skyrimspecialedition/mods/175093]Simple Power Attack SKSE[/url]
+(requires [url=https://www.nexusmods.com/skyrimspecialedition/mods/120352]SKSE Menu Framework[/url]).
 
-[b]本包内容[/b]
+[b]In This Package[/b]
 
 [list]
 [*]SKSE/Plugins/MaxsuPowerAttackControl.dll
-[*]README、LICENSE、THIRD_PARTY_NOTICES、LICENSES、SHA256SUMS
+[*]README, LICENSE, THIRD_PARTY_NOTICES, LICENSES, SHA256SUMS
 [/list]
 
-[b]源代码[/b]
+[b]Source Code[/b]
 
 [url=https://github.com/QINHEQWE/MaxSuPowerAttackControl-NG]GitHub — MaxSuPowerAttackControl-NG[/url]
 
-[b]许可[/b]
+[b]License[/b]
 
-GPL-3.0-or-later。原 MaxSu 代码为 MIT。
+GPL-3.0-or-later. Original MaxSu code: MIT.
 
-[b]AI 披露[/b]
+[b]AI Disclosure[/b]
 
 AI-Generated Content
 
-[b]鸣谢[/b]
+[b]Credits[/b]
 
 [list]
-[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/49648]MaxSu / Maxsu[/url] — 原 Mod 与 [url=https://github.com/max-su-2019/MaxSuPowerAttackControl-SSE]源码[/url]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/49648]MaxSu / Maxsu[/url] — original mod and [url=https://github.com/max-su-2019/MaxSuPowerAttackControl-SSE]source code[/url]
 [*][url=https://www.nexusmods.com/skyrimspecialedition/mods/175093]Bottle / jarari[/url] — Simple Power Attack SKSE
 [*][url=https://www.nexusmods.com/skyrimspecialedition/mods/32444]meh321[/url] — Address Library
-[*][url=https://skse.silverlock.org/]SKSE[/url] 团队
-[*][url=https://github.com/alandtse/CommonLibSSE-NG]CommonLibSSE-NG[/url] 贡献者
+[*][url=https://skse.silverlock.org/]SKSE[/url] team
+[*][url=https://github.com/alandtse/CommonLibSSE-NG]CommonLibSSE-NG[/url] contributors
 [*]Bethesda Game Studios — Skyrim Special Edition
 [/list]
 ```
