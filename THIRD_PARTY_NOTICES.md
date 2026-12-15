@@ -104,8 +104,6 @@ links listed above.
 
 ## 6. AI disclosure
 
-The 0.3.2.0–0.3.3.0 code changes, tests, and documentation were produced with
-generative AI assistance (DeepSeek). The original MaxSu code is human-authored.
-The maintainer specified the requirements, tested the builds, and approved the
-release. See `README.md` and `NEXUS_PAGE.md` for the public disclosure text
-used on Nexus Mods.
+The code changes, tests, and documentation were produced with generative AI
+assistance. The original MaxSu code is human-authored. See `README.md` and
+`NEXUS_PAGE.md` for the public disclosure text used on Nexus Mods.

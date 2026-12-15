@@ -111,8 +111,7 @@ third-party notices, bundled CommonLibSSE-NG license texts, and SHA256SUMS.
   by this mod.
 - **AI disclosure:** select **AI-Generated Content** for the mod files / AI
   involvement. If Nexus also asks about the description text, the same
-  disclosure applies: the description was drafted with AI assistance and
-  reviewed by the maintainer.
+  disclosure applies: the description was drafted with AI assistance.
 
 ## Note on original-mod permissions
 
