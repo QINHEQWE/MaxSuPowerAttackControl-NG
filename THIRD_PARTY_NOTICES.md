@@ -1,7 +1,7 @@
 # Third-Party Notices and Licenses
 
 Project: **MaxSu Power Attack Direction Control — CommonLibSSE-NG rebuild**  
-Version: **0.3.3.0**  
+Version: **0.3.4.0**  
 Source repository: <https://github.com/QINHEQWE/MaxSuPowerAttackControl-NG>
 
 This file describes the licensing of the project and of third-party components it
@@ -93,7 +93,7 @@ the public GitHub repository:
 
 <https://github.com/QINHEQWE/MaxSuPowerAttackControl-NG>
 
-Release sources are identified by Git tags (for this release: `v0.3.3.0`). The
+Release sources are identified by Git tags (for this release: `v0.3.4.0`). The
 build uses the unmodified original ESP and INI from the original mod; those
 files are not part of this repository or this package.
 

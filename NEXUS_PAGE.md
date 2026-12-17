@@ -1,13 +1,13 @@
 # Nexus Mods page copy — MaxSu Power Attack Direction Control NG
 
-Ready-to-paste copy for Nexus Mods (version 0.3.3.0). This file is kept in the
+Ready-to-paste copy for Nexus Mods (version 0.3.4.0). This file is kept in the
 source repository and is **not** part of the downloadable mod archive.
 
 ## Page fields
 
 - **Game:** Skyrim Special Edition
 - **Title:** MaxSu Power Attack Direction Control NG (SE/AE 1.5.97–1.7.104)
-- **Version:** 0.3.3.0
+- **Version:** 0.3.4.0
 - **Category suggestion:** Gameplay → Combat (or the closest available combat
   category)
 - **Short summary:** CommonLibSSE-NG rebuild of MaxSu's Better Power Attack
@@ -91,7 +91,7 @@ AI-Generated Content
 
 ## File description (Files tab)
 
-DLL-only main file for **MaxSu Power Attack Direction Control NG 0.3.3.0**.
+DLL-only main file for **MaxSu Power Attack Direction Control NG 0.3.4.0**.
 
 Requires the original [Better Power Attack Direction Control - SSE](https://www.nexusmods.com/skyrimspecialedition/mods/49648)
 for its ESP and INI; install that first, then let this archive overwrite only
