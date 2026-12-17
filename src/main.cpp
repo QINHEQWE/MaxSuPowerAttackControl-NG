@@ -37,7 +37,7 @@ namespace
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 0, 3, 3, 0 },
+	.Version = REL::Version{ 0, 3, 4, 0 },
 	.Name = "MaxSuPowerAttackControl"sv,
 	.Author = "MaxSu"sv,
 	.SupportEmail = ""sv,

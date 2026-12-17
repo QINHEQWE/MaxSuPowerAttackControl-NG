@@ -48,6 +48,16 @@ Why one DLL covers all three runtimes:
   and dual attack events are all covered. This prevents left-hand chained power
   attacks from reusing a previous direction when the next attack starts after
   the movement key is released.
+- **Left-hand chained power attacks (since 0.3.4.0)**: follow-up left-hand
+  power-attack requests that arrive while the previous power attack has not
+  finished its action-graph reset are held and replayed after the second
+  `attackStop` in the correct order (`attackStartLeftHand`, then the
+  power-start event). During the idle window after the first `attackStop`,
+  quick follow-up attacks are forwarded immediately; if the engine upgrades
+  that attack to a power attack, the power-start event is passed straight
+  through and tracking restarts, so the follow-up can chain or interrupt a
+  normal attack without duplicating a power attack or falling back to a
+  DW/normal animation.
 - **Simple Power Attack SKSE compatibility (optional, enabled automatically)**
   - When `SimplePowerAttack.dll` is detected (verified with the 1.0.0.0 build),
     redirects the `TESActionData::Process()` call site inside `PerformAction`.
@@ -254,6 +264,13 @@ build\gate_state_tests.exe
   when a neutral power attack was pressed quickly after a left/right/back power
   attack. The direction global now follows held movement input continuously
   through a prepended input listener, and dual attack events are covered.
+- Left-hand power attack chains are now gated until the action graph resets
+  (second `attackStop`) and replayed in the right order (`attackStartLeftHand`
+  then the power-start event), preventing stale-direction swings, duplicate
+  power attacks and DW/normal fallback animations.
+- Quick follow-up left-hand attacks are forwarded immediately in the
+  post-`attackStop` idle window so they chain and interrupt normal attacks
+  without losing the direction fix.
 - Hardened key-state and input-manager lookups against null pointers.
 
 ## Credits
