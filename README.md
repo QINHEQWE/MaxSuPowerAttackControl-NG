@@ -190,13 +190,35 @@ supported and the forward power attack fix is not active.
    the working directory, and the main menu was confirmed by screenshot.
 6. Both logs were checked: the SKSE log should show
    `SKSE64 runtime: initialize (version = 2.3.1 / 2.2.8 / 2.0.20 ...)` and
-   `plugin MaxsuPowerAttackControl.dll (... 00030030) loaded correctly`; this
+   `plugin MaxsuPowerAttackControl.dll (... 00030040) loaded correctly`; this
    plugin's log should show `Data Load CallBack Trigger!`,
    `Hook Power Attack Control!`, and `[spa-gate] ... installed`. Field logs for
    1.5.97 are stored separately in `.runtime-test\logs-1.5.97-test\`.
 7. After each test, the game was closed and all changed files were restored
    (game executable, SKSE files, `Plugins.txt`, logs, `Data\SKSE`, etc.). All
    three runtimes were restored to their pre-test states.
+
+0.3.4.0 result (2026-12-17): the same minimal test bench was run on all three
+runtimes with this DLL (`MaxsuPowerAttackControl 00030040`), Simple Power
+Attack 1.0.0.0 and each runtime's Address Library file.
+
+- 1.5.97: SKSE64 2.0.20 (`01050610`) + BEES 1.3; messages 0/1/6/8; no crash.
+  Plugin log: `v0.3.4.0` -> direction-sync sink -> `NotifyAnimationGraph` hook
+  installed -> SPA gate installed (`real Process=0x7FF76E7A6120`, i.e. offset
+  `0x6E6120` = Address Library ID 40551) -> `build active`.
+- 1.6.1170: SKSE64 2.2.8 (`01064920`); messages 0/1/6/8; no crash. Plugin log:
+  `v0.3.4.0` -> direction-sync sink -> `NotifyAnimationGraph` hook installed ->
+  SPA gate installed (`real Process=0x7FF76FC7AD30`, i.e. offset `0x77AD30` =
+  ID 41557) -> `build active`.
+- 1.7.104: SKSE64 2.3.1 (`01070680`); messages 0/1/6/8; no crash. Plugin log:
+  `v0.3.4.0` -> direction-sync sink -> `NotifyAnimationGraph` hook installed ->
+  SPA gate installed (`real Process=0x7FF78F0FDB80`, i.e. offset `0x78DB80` =
+  ID 41557) -> `build active`.
+
+This run verifies loading, the behavior-graph hook and the SPA gate on all
+three runtimes at the main-menu level (kDataLoaded); in-game combat behavior
+was verified on 1.6.1170. Field logs: `.runtime-test\logs-0.3.4.0-1.5.97`,
+`.runtime-test\logs-0.3.4.0-1.6.1170`, `.runtime-test\logs-0.3.4.0-1.7.104`.
 
 1.5.97 result (2026-12-15): SKSE64 2.0.20 + BEES 1.3 +
 `version-1-5-97-0.bin` + this DLL 0.3.3.0 + SimplePowerAttack 1.0.0.0 reached
