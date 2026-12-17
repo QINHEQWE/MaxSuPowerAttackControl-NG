@@ -607,11 +607,7 @@ namespace
 		return true;
 	}
 
-	// ================= 全局方向同步输入监听 =================
-	// 方向变量不能只在攻击按钮事件里更新：左手排队攻击可能在释放方向键之后
-	// 才真正开始，届时如果只依赖攻击事件，变量里还会残留上一次的方向。
-	// 预置输入监听会先于玩家输入处理器收到键鼠/手柄事件，让方向变量始终跟随
-	// 当前实际按住的移动键；AttackBlockHandler 钩子仍然保留作为攻击时的兜底。
+	// ================= SKSE Power Attack 兼容（仅方向同步的轻量输入监听） =================
 	class DirectionOnlyInputSink final : public RE::BSTEventSink<RE::InputEvent*>
 	{
 	public:
@@ -639,10 +635,8 @@ namespace MaxSuPowerAttackControl
 {
 	bool AttackHook::ProcessAttackHook(RE::AttackBlockHandler* handler, RE::ButtonEvent* a_event, RE::PlayerControlsData* a_data)
 	{
-		const auto* userEvents = RE::UserEvents::GetSingleton();
-		const bool  isAttackEvent = a_event && userEvents &&
-		       (a_event->QUserEvent() == userEvents->rightAttack || a_event->QUserEvent() == userEvents->leftAttack || a_event->QUserEvent() == userEvents->dualAttack);
-		if (handler->IsInputEventHandlingEnabled() && RE::ControlMap::GetSingleton()->IsFightingControlsEnabled() && isAttackEvent) {
+		if (handler->IsInputEventHandlingEnabled() && RE::ControlMap::GetSingleton()->IsFightingControlsEnabled() && a_event &&
+			(a_event->QUserEvent() == RE::UserEvents::GetSingleton()->rightAttack || a_event->QUserEvent() == RE::UserEvents::GetSingleton()->leftAttack)) {
 			logger::debug("Process Attack Hook Start!");
 			if (DireHandler::GetSingleton()->UpdateDirectionValue())
 				logger::debug("Update Direction Value Successfully!");
@@ -672,17 +666,20 @@ namespace MaxSuPowerAttackControl
 
 	void OneKeyCompat::InstallSinkIfNeeded()
 	{
-		if (g_directionSinkInstalled) {
+		if (g_directionSinkInstalled || g_spaGateInstalled || g_gateAttempted) {
+			return;
+		}
+		if (!::GetModuleHandleA("SKSEPowerAttack.dll") || ::GetModuleHandleA("SimplePowerAttack.dll")) {
 			return;
 		}
 		auto* inputManager = RE::BSInputDeviceManager::GetSingleton();
 		if (!inputManager) {
-			logger::error("Input Device Manager Not Found, direction sync input sink disabled!");
+			logger::error("Input Device Manager Not Found, one key power attack compatibility disabled!");
 			return;
 		}
 		inputManager->PrependEventSink(&g_directionOnlySink);
 		g_directionSinkInstalled = true;
-		logger::info("Registered continuous direction-sync input sink.");
+		logger::info("Registered direction-sync input sink for SKSEPowerAttack.dll.");
 	}
 
 }

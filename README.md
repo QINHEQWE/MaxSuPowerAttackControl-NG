@@ -5,7 +5,7 @@ and **1.7.104 (AE)**. One DLL works with the matching SKSE64 and Address Library
 for SKSE Plugins files for each runtime. VR is not supported by this build.
 
 This repository is a CommonLibSSE-NG rebuild and maintenance update of MaxSu's
-*MaxSu Power Attack Direction Control* (current version **0.3.4.0**).
+*MaxSu Power Attack Direction Control* (current version **0.3.3.0**).
 
 ## Runtime compatibility
 
@@ -42,12 +42,6 @@ Why one DLL covers all three runtimes:
   keyboard/gamepad input and writes the result to the ESP global variable
   `0xD61`.
 - Preserves the original TDM (True Directional Movement) compatibility branch.
-- **Continuous direction synchronization (since 0.3.4.0)**: a prepended input
-  listener keeps the direction global aligned with the held movement input,
-  and the attack-button hook remains as a fallback. Right attack, left attack
-  and dual attack events are all covered. This prevents left-hand chained power
-  attacks from reusing a previous direction when the next attack starts after
-  the movement key is released.
 - **Simple Power Attack SKSE compatibility (optional, enabled automatically)**
   - When `SimplePowerAttack.dll` is detected (verified with the 1.0.0.0 build),
     redirects the `TESActionData::Process()` call site inside `PerformAction`.
@@ -66,8 +60,9 @@ Why one DLL covers all three runtimes:
     be found (for example, after a game or SPA update changes the code shape),
     the plugin writes an `error` to the log and shows an in-game message box
     instead of failing silently.
-- **Other one-key power attack mods** (`SKSEPowerAttack.dll`): use the same
-  direction-sync input listener; the SPA gate is not enabled.
+- **Other one-key power attack mods** (`SKSEPowerAttack.dll`): only a
+  lightweight direction-sync input listener is installed; the SPA gate is not
+  enabled.
 - One-handed weapon classification is implemented in a single place;
   diagnostics log at `info` level by default, with detailed gate/animation
   events at `debug` level.
@@ -82,7 +77,7 @@ This package does **not** include `Maxsu_PowerAttackControl.esp` or
 This package contains only the rebuilt DLL, documentation, and license files:
 
 ```
-SKSE/Plugins/MaxsuPowerAttackControl.dll     (CommonLibSSE-NG rebuild, 0.3.4.0)
+SKSE/Plugins/MaxsuPowerAttackControl.dll     (CommonLibSSE-NG rebuild, 0.3.3.0)
 README.md
 LICENSE                                       (full GNU GPL v3.0 text)
 THIRD_PARTY_NOTICES.md
@@ -138,7 +133,7 @@ Path: `Documents\My Games\Skyrim Special Edition\SKSE\MaxSuPowerAttackControl.lo
 
 On a normal load, look for:
 
-- `MaxSuPowerAttackControl v0.3.4.0`
+- `MaxSuPowerAttackControl v0.3.3.0`
 - `MaxSuPowerAttackControl loaded`
 - `Hook Power Attack Control!`
 - `[spa-gate] installed: SPA version=..., ...` (when Simple Power Attack is also loaded)
@@ -245,16 +240,6 @@ Alternatively, compile and run directly:
 cl /nologo /EHsc /std:c++latest /utf-8 /O2 /DNDEBUG /I include tests\GateStateTests.cpp /Fe:build\gate_state_tests.exe /Fo:build\gate_state_tests.obj
 build\gate_state_tests.exe
 ```
-
-## Changes
-
-### 0.3.4.0 — 2026-12-17
-
-- Fixed left-hand weapon chained power attacks reusing the previous direction
-  when a neutral power attack was pressed quickly after a left/right/back power
-  attack. The direction global now follows held movement input continuously
-  through a prepended input listener, and dual attack events are covered.
-- Hardened key-state and input-manager lookups against null pointers.
 
 ## Credits
 

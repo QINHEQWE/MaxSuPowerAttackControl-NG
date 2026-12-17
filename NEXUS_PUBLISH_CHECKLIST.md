@@ -1,7 +1,7 @@
 # Nexus Mods 发布要求与上传清单
 
-适用版本：**0.3.4.0**。对应发布包：
-`MaxSuPowerAttackControl-NG-0.3.4.0.zip`。
+适用版本：**0.3.3.0**。对应发布包：
+`MaxSuPowerAttackControl-NG-0.3.3.0.zip`。
 
 ## 1. 账号与凭证
 
@@ -29,7 +29,7 @@
   本包只分发 DLL。
 - [ ] 页面源码链接指向
   <https://github.com/QINHEQWE/MaxSuPowerAttackControl-NG>，并有对应
-  `v0.3.4.0` tag；GPL 要求提供对应源码。
+  `v0.3.3.0` tag；GPL 要求提供对应源码。
 - [ ] 页面已致谢原 Mod 作者与前置 Mod 作者，并附可点击链接（见
   `NEXUS_PAGE.md` 的 Credits and thank you 段）。
 - [ ] 原 Mod 49648 的 Nexus 权限页在上次核查时不可访问；若 Nexus 审核
@@ -50,7 +50,7 @@
 
 ## 4. 上传文件检查
 
-上传文件：`MaxSuPowerAttackControl-NG-0.3.4.0.zip`
+上传文件：`MaxSuPowerAttackControl-NG-0.3.3.0.zip`
 
 压缩包内应包含且仅包含：
 
@@ -89,7 +89,7 @@ SHA256SUMS.txt
    再分发，保留署名；填写 MaxSu、Bottle/jarari、meh321、SKSE、CommonLibSSE-NG、
    Nukem9 的 credit。
 5. AI 披露选择 **AI-Generated Content**，并在描述中保留 AI 段落。
-6. Files 上传 `MaxSuPowerAttackControl-NG-0.3.4.0.zip`，设为 Main File；
+6. Files 上传 `MaxSuPowerAttackControl-NG-0.3.3.0.zip`，设为 Main File；
    File description 使用 `NEXUS_PAGE.md` 的“File description”段。
 7. 发布前预览页面：检查所有链接、许可文本、DLL 下载、版本号与源码链接。
 8. 发布后把 GitHub 仓库链接、版本 tag 与 Nexus 页面互相链接；保留页面
@@ -97,7 +97,7 @@ SHA256SUMS.txt
 
 ## 6. 发布后维护
 
-- 源码仓库打 tag `v0.3.4.0` 并保持可公开访问；后续版本继续同步 tag 与
+- 源码仓库打 tag `v0.3.3.0` 并保持可公开访问；后续版本继续同步 tag 与
   `LICENSES/`、`THIRD_PARTY_NOTICES.md`。
 - 若 Simple Power Attack 或游戏更新导致 DLL 模式无法匹配，日志会报
   `[spa-gate] ... failed` 并弹窗；发布页面已提示此行为。
