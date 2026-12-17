@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(MaxSuPowerAttackControlNG LANGUAGES CXX RC VERSION 0.3.3.0)
+project(MaxSuPowerAttackControlNG LANGUAGES CXX RC VERSION 0.3.4.0)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

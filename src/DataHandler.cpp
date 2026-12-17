@@ -6,10 +6,14 @@ namespace MaxSuPowerAttackControl
 	bool DireHandler::GetKeyHeldDuration(const std::uint32_t a_index, float& result) const
 	{
 		auto inputMgr = RE::BSInputDeviceManager::GetSingleton();
-
-		if (inputMgr && inputMgr->GetKeyboard()->IsPressed(a_index) && static_cast<RE::BSInputDevice*>(inputMgr->GetKeyboard())->GetRuntimeData().deviceButtons.find(a_index)->second) {
-			result = static_cast<RE::BSInputDevice*>(inputMgr->GetKeyboard())->GetRuntimeData().deviceButtons.find(a_index)->second->heldDownSecs;
-			return true;
+		if (inputMgr && inputMgr->GetKeyboard() && inputMgr->GetKeyboard()->IsPressed(a_index)) {
+			auto* device = static_cast<RE::BSInputDevice*>(inputMgr->GetKeyboard());
+			auto& buttons = device->GetRuntimeData().deviceButtons;
+			auto  it = buttons.find(a_index);
+			if (it != buttons.end() && it->second) {
+				result = it->second->heldDownSecs;
+				return true;
+			}
 		}
 
 		return false;
@@ -115,9 +119,9 @@ namespace MaxSuPowerAttackControl
 		std::optional<float> dire;
 
 		auto inputMgr = RE::BSInputDeviceManager::GetSingleton();
-		if (inputMgr && inputMgr->GetKeyboard() && inputMgr->GetKeyboard()->IsEnabled() && !inputMgr->IsGamepadConnected()) 
+		if (inputMgr && inputMgr->GetKeyboard() && inputMgr->GetKeyboard()->IsEnabled() && !inputMgr->IsGamepadConnected())
 			dire = GetKeyboardDireValue();
-		else if (inputMgr->IsGamepadConnected()) 
+		else if (inputMgr && inputMgr->IsGamepadConnected())
 			dire = GetGamePadDireValue();
 
 		auto enable_tdm = RE::TESForm::LookupByEditorID<RE::TESGlobal>("TDM_DirectionalMovement");
@@ -129,8 +133,10 @@ namespace MaxSuPowerAttackControl
 		
 		auto global = direGlobal->GetForm();
 		if (dire.has_value() && global) {
+			if (global->value != dire.value()) {
+				logger::debug("Set Direction to {} (was {})", dire.value(), global->value);
+			}
 			global->value = dire.value();
-			logger::debug("Set Direction to {}", dire.value());
 			return true;
 		}
 
